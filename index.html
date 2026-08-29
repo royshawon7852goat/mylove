@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Heart Unlock Proposal ❤️ | A Secret Message</title>
+  
+  <!-- Google Fonts for Cinematic Romance & Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient Gradient Orbs & Particle Canvas -->
+  <div class="ambient-glow orb-1"></div>
+  <div class="ambient-glow orb-2"></div>
+  <div class="ambient-glow orb-3"></div>
+  <canvas id="particle-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Top Floating Controls -->
+  <header class="top-nav">
+    <button id="btn-sound-toggle" class="glass-pill-btn" aria-label="Toggle Romantic Melody" title="Toggle Romantic Music">
+      <span class="sound-icon">🎵</span>
+      <span class="sound-text">Music: Off</span>
+    </button>
+    <button id="btn-customizer-toggle" class="glass-pill-btn" aria-label="Personalize Proposal" title="Personalize this Story">
+      <span>⚙️</span>
+      <span class="custom-text">Personalize</span>
+    </button>
+  </header>
+
+  <!-- Main Multi-stage Container -->
+  <main id="app-container" class="app-container">
+
+    <!-- ============================================ -->
+    <!-- STAGE 1: LOCK SCREEN                         -->
+    <!-- ============================================ -->
+    <section id="stage-lock" class="stage-section active">
+      <div class="glass-card lock-card animate-fade-in">
+        <!-- Glowing Beating Heart with Keyhole -->
+        <div class="heart-lock-wrapper">
+          <div class="pulsing-heart-glow"></div>
+          <svg class="heart-lock-svg" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff4b8b"/>
+                <stop offset="50%" stop-color="#e11d48"/>
+                <stop offset="100%" stop-color="#9333ea"/>
+              </linearGradient>
+              <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+            <path class="heart-path" d="M 50,85 A 45,45 0 0,1 5,40 A 25,25 0 0,1 50,20 A 25,25 0 0,1 95,40 A 45,45 0 0,1 50,85 Z" fill="url(#heartGrad)" filter="url(#glowFilter)"/>
+            <!-- Keyhole Shape -->
+            <circle cx="50" cy="40" r="5" fill="#ffffff" opacity="0.95"/>
+            <path d="M 47,42 L 53,42 L 54,54 L 46,54 Z" fill="#ffffff" opacity="0.95"/>
+          </svg>
+        </div>
+
+        <div class="card-header">
+          <span class="script-badge">A Heartfelt Mystery</span>
+          <h1 class="card-title glow-text" id="lock-title">A Secret Message For You ❤️</h1>
+          <p class="card-subtitle">Enter the key that opens my heart to discover what's inside.</p>
+        </div>
+
+        <form id="lock-form" class="lock-form" onsubmit="return false;">
+          <div class="input-group">
+            <span class="input-icon">🔑</span>
+            <input 
+              type="text" 
+              id="password-input" 
+              class="glass-input" 
+              placeholder="Enter the secret key..." 
+              autocomplete="off" 
+              autocapitalize="off"
+              spellcheck="false"
+              required
+            >
+            <button type="submit" id="btn-unlock" class="glow-submit-btn">
+              <span>Unlock</span>
+              <svg class="arrow-icon" viewBox="0 0 24 24" width="18" height="18">
+                <path fill="currentColor" d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="hint-container">
+            <p class="hint-text" id="hint-display">
+              <span class="sparkle">✨</span> Hint: The day our story began.
+            </p>
+            <button type="button" id="btn-quick-hint" class="text-link-btn" title="Click for easy unlock hint">Need a quick hint?</button>
+          </div>
+
+          <!-- Error Alert Banner -->
+          <div id="error-message" class="error-banner hidden" role="alert">
+            <span class="error-icon">💔</span>
+            <span class="error-text">Not quite... try remembering our special memory ❤️</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- STAGE 2: MEMORY LOADING SCREEN               -->
+    <!-- ============================================ -->
+    <section id="stage-loading" class="stage-section">
+      <div class="glass-card loading-card">
+        <div class="beating-heart-container">
+          <div class="heart-halo halo-1"></div>
+          <div class="heart-halo halo-2"></div>
+          <div class="heart-halo halo-3"></div>
+          <div class="glowing-heart-pulse">❤️</div>
+        </div>
+
+        <h2 class="loading-title glow-text">Loading Memories...</h2>
+        <p id="loading-status-text" class="loading-status-text">Gathering our sweetest smiles...</p>
+
+        <div class="progress-wrapper">
+          <div class="progress-bar-track">
+            <div id="progress-bar-fill" class="progress-bar-fill">
+              <div class="progress-sparkle"></div>
+            </div>
+          </div>
+          <div class="progress-info">
+            <span class="progress-sub">Decrypting our moments</span>
+            <span id="progress-percentage" class="progress-percentage">0%</span>
+          </div>
+        </div>
+
+        <div class="floating-petals-preview">
+          <span class="petal">🌸</span>
+          <span class="petal">✨</span>
+          <span class="petal">💖</span>
+          <span class="petal">💫</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- STAGE 3: MEMORY TIMELINE                     -->
+    <!-- ============================================ -->
+    <section id="stage-timeline" class="stage-section">
+      <div class="timeline-container">
+        <div class="timeline-header">
+          <span class="script-badge">Our Story So Far</span>
+          <h2 class="section-title glow-text">Chapters of Us ❤️</h2>
+          <p class="section-subtitle">Every step brought us closer to this very second.</p>
+        </div>
+
+        <!-- Cards Deck -->
+        <div class="memory-cards-deck">
+          <!-- Card 1 -->
+          <article class="glass-card memory-card active" data-card-index="0">
+            <div class="memory-badge">
+              <span class="badge-icon">🌟</span>
+              <span class="badge-label">Chapter I &bull; The Day We Met</span>
+            </div>
+            <div class="memory-quote-mark">“</div>
+            <p class="memory-text" id="memory-text-1">
+              I don’t know where this story will go, but I’d love to find out—with you.
+            </p>
+            <div class="memory-footer">
+              <span class="memory-date-tag">The Beginning of Everything</span>
+              <button class="glass-action-btn btn-next-memory" data-target="1">
+                <span>Next Memory</span>
+                <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="glass-card memory-card" data-card-index="1">
+            <div class="memory-badge">
+              <span class="badge-icon">✨</span>
+              <span class="badge-label">Chapter II &bull; The First Smile</span>
+            </div>
+            <div class="memory-quote-mark">“</div>
+            <p class="memory-text" id="memory-text-2">
+              The first smile — It stayed in my mind longer than I expected.
+            </p>
+            <div class="memory-footer">
+              <span class="memory-date-tag">A Spark in My Heart</span>
+              <button class="glass-action-btn btn-next-memory" data-target="2">
+                <span>Next Memory</span>
+                <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="glass-card memory-card" data-card-index="2">
+            <div class="memory-badge">
+              <span class="badge-icon">💖</span>
+              <span class="badge-label">Chapter III &bull; The Realization</span>
+            </div>
+            <div class="memory-quote-mark">“</div>
+            <p class="memory-text" id="memory-text-3">
+              The realization — Somewhere between our conversations, you became special to me.
+            </p>
+            <div class="memory-footer">
+              <span class="memory-date-tag">Where Forever Began</span>
+              <button id="btn-finish-timeline" class="glow-submit-btn">
+                <span>Continue Journey ❤️</span>
+                <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Timeline Pagination Dots -->
+        <div class="timeline-indicators">
+          <button class="dot active" data-index="0" aria-label="Memory 1"></button>
+          <button class="dot" data-index="1" aria-label="Memory 2"></button>
+          <button class="dot" data-index="2" aria-label="Memory 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- STAGE 4: HEART RAIN SECTION                  -->
+    <!-- ============================================ -->
+    <section id="stage-heartrain" class="stage-section">
+      <div class="heartrain-overlay">
+        <!-- Floating hearts generator layer -->
+        <div id="heart-rain-container" class="heart-rain-container"></div>
+        
+        <div class="heartrain-content glass-card animate-float">
+          <div class="heart-sparkle-center">
+            <div class="core-heart">💖</div>
+            <div class="ripple-ring"></div>
+            <div class="ripple-ring delay-1"></div>
+          </div>
+
+          <div class="emotional-sequence">
+            <p id="rain-line-1" class="rain-line line-primary glow-text">
+              I don’t know what your smile looks like in person, but I already know I’d love to see it...
+            </p>
+            <p id="rain-line-2" class="rain-line line-secondary hidden">
+              Because every moment with you will became a moment worth remembering.
+            </p>
+          </div>
+
+          <button id="btn-proceed-proposal" class="glow-submit-btn hidden">
+            <span>Open My Heart ❤️</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- STAGE 5: PROPOSAL SECTION                    -->
+    <!-- ============================================ -->
+    <section id="stage-proposal" class="stage-section">
+      <div class="proposal-wrapper">
+        <div class="glass-card proposal-card animate-pop-in">
+          <div class="proposal-crown">
+            <span class="crown-icon">👑</span>
+            <span class="script-badge">My Dearest Question</span>
+          </div>
+
+          <div class="romantic-letter">
+            <p class="letter-line" id="prop-line-1">You make ordinary days feel extraordinary.</p>
+            <p class="letter-line" id="prop-line-2">You bring happiness into moments I never expected.</p>
+            <p class="letter-line" id="prop-line-3">And every day, I find one more reason to admire you.</p>
+          </div>
+
+          <div class="proposal-question-box">
+            <h2 class="proposal-question glow-text-romantic" id="proposal-question-text">
+              Will You Be My Girlfriend? ❤️
+            </h2>
+          </div>
+
+          <!-- Interactive Proposal Action Arena -->
+          <div id="proposal-arena" class="proposal-arena">
+            <button id="btn-yes" class="btn-yes-glow">
+              <span class="btn-yes-bg"></span>
+              <span class="btn-content">
+                <span class="btn-emoji">❤️</span>
+                <span class="btn-text">YES ❤️</span>
+              </span>
+            </button>
+
+            <button id="btn-maybe" class="btn-maybe-playful">
+              <span class="btn-emoji">🤔</span>
+              <span class="btn-text">MAYBE 🤔</span>
+              <span id="maybe-toast" class="playful-tooltip hidden">Try again! 😜</span>
+            </button>
+          </div>
+
+          <div class="proposal-footer-note">
+            <span>(Hint: There is only one true answer in our universe ✨)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- STAGE 6: CELEBRATION SCREEN                  -->
+    <!-- ============================================ -->
+    <section id="stage-celebration" class="stage-section">
+      <div class="celebration-wrapper">
+        <div class="glass-card celebration-card animate-zoom-in">
+          <div class="celebration-hearts-burst">
+            <div class="twin-heart left">💖</div>
+            <div class="sparkle-ring">✨</div>
+            <div class="twin-heart right">💖</div>
+          </div>
+
+          <span class="script-badge celebration-badge">Forever &amp; Always</span>
+          <h1 class="celebration-title glow-text" id="celeb-heading">
+            You just made me the happiest person alive ❤️
+          </h1>
+
+          <div class="celebration-message-box">
+            <p class="final-romantic-quote" id="celeb-message">
+              Thank you for giving our story a chance. This is only the beginning.
+            </p>
+          </div>
+
+          <!-- Romantic Keepsake Box -->
+          <div class="keepsake-card">
+            <div class="keepsake-header">
+              <span>💌 Our Official Promise</span>
+            </div>
+            <p class="keepsake-body">
+              One date. Two hearts. Maybe the beginning of something beautiful. Pick a Date💕💕
+            </p>
+          </div>
+
+          <div class="celebration-actions">
+            <button id="btn-replay" class="glass-action-btn">
+              <span>Replay Our Story 🔄</span>
+            </button>
+            <button id="btn-share-card" class="glow-submit-btn">
+              <span>Save / Share Keepsake 💌</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================ -->
+  <!-- MODAL: PERSONALIZATION SETTINGS              -->
+  <!-- ============================================ -->
+  <div id="customizer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="glass-card modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title glow-text">⚙️ Personalize Your Proposal</h3>
+        <button id="btn-close-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      
+      <p class="modal-desc">
+        Customize this website for your special someone! Your changes will be saved in your browser and encoded in a shareable link.
+      </p>
+
+      <form id="customizer-form" class="customizer-form" onsubmit="return false;">
+        <div class="form-row">
+          <label for="custom-partner-name">Partner's Name:</label>
+          <input type="text" id="custom-partner-name" class="glass-input" placeholder="e.g. Maya / Sweetheart">
+        </div>
+
+        <div class="form-row">
+          <label for="custom-password">Secret Password / Key:</label>
+          <input type="text" id="custom-password" class="glass-input" placeholder="Default: forever (or any date/keyword)">
+        </div>
+
+        <div class="form-row">
+          <label for="custom-hint">Secret Key Hint:</label>
+          <input type="text" id="custom-hint" class="glass-input" placeholder="e.g. Hint: The day our story began.">
+        </div>
+
+        <div class="form-row">
+          <label for="custom-mem1">Chapter 1 Memory:</label>
+          <textarea id="custom-mem1" class="glass-input" rows="2" placeholder="The day we met..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="custom-mem2">Chapter 2 Memory:</label>
+          <textarea id="custom-mem2" class="glass-input" rows="2" placeholder="The first smile..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="custom-mem3">Chapter 3 Memory:</label>
+          <textarea id="custom-mem3" class="glass-input" rows="2" placeholder="The realization..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="custom-proposal-q">Proposal Question:</label>
+          <input type="text" id="custom-proposal-q" class="glass-input" placeholder="Will You Be My Girlfriend? ❤️">
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-reset-defaults" class="text-link-btn">Reset Defaults</button>
+          <button type="button" id="btn-copy-link" class="glass-action-btn">Copy Shareable Link 🔗</button>
+          <button type="button" id="btn-save-custom" class="glow-submit-btn">Save &amp; Apply ✨</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="global-toast" class="global-toast hidden" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
